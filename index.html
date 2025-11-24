@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="/css/bootstrap.css" />
+
+    <style>
+      body {
+        width: 100%;
+        overflow-x: hidden;
+        background: linear-gradient(to bottom right, #e8eef7, #cfd9e8);
+        min-height: 100vh;
+      }
+      .city-box {
+        background: white;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-light shadow-sm">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">Weather App</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <form class="d-flex ms-auto">
+            <input
+              id="city-input"
+              class="form-control me-2"
+              type="search"
+              placeholder="City"
+            />
+            <button class="btn btn-primary" id="mybtn" type="button">
+              Search
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <main>
+        <h2 class="text-center my-3" id="city-name">Weather of Mumbai</h2>
+
+        <div class="text-center mb-3">
+          <img id="icon" width="80" />
+          <h5 id="condition"></h5>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+          <div class="col">
+            <div class="card rounded-3 shadow-sm">
+              <div class="card-header py-3"><h4>Temperatures</h4></div>
+              <div class="card-body">
+                <ul class="list-unstyled">
+                  <li id="temp-text">Actual Temperature:</li>
+                  <li id="feels-text">Feels Like:</li>
+                  <li id="humidity-text">Humidity:</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card rounded-3 shadow-sm">
+              <div class="card-header py-3"><h4>Wind Info</h4></div>
+              <div class="card-body">
+                <ul class="list-unstyled">
+                  <li id="wind-text">Wind Speed:</li>
+                  <li id="wind-dir-text">Wind Direction:</li>
+                  <li id="rain-text">Rain (mm):</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card rounded-3 shadow-sm">
+              <div class="card-header py-3"><h4>Sunrise & Cloud</h4></div>
+              <div class="card-body">
+                <ul class="list-unstyled">
+                  <li id="sunrise-text">Sunrise:</li>
+                  <li id="sunset-text">Sunset:</li>
+                  <li id="cloud-text">Cloud:</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="display-6 text-center mb-4" id="myaqi">AQI:</h2>
+
+        <h3 class="mt-5 text-center">Weather of Popular Cities</h3>
+
+        <div
+          class="row row-cols-1 row-cols-md-3 g-4 mt-3"
+          id="cities-container"
+        >
+          <div class="col"><div class="city-box" id="city-newyork"></div></div>
+          <div class="col"><div class="city-box" id="city-sydney"></div></div>
+          <div class="col"><div class="city-box" id="city-paris"></div></div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
